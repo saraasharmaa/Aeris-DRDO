@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #0b1220; color: #d7e0ef; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #27395a; border-radius: 6px; }
+input[type=range] { accent-color: #6385c3; }
+.prose-aeris h1 { font-size: 1.6rem; font-weight: 600; margin: 1.2rem 0 .6rem; color: #e6edf9; }
+.prose-aeris h2 { font-size: 1.25rem; font-weight: 600; margin: 1.2rem 0 .5rem; color: #cfe0ff; border-bottom: 1px solid #1b2a45; padding-bottom: .25rem; }
+.prose-aeris h3 { font-size: 1.05rem; font-weight: 600; margin: 1rem 0 .4rem; color: #bcd0f2; }
+.prose-aeris p, .prose-aeris li { line-height: 1.6; color: #c3cfe4; margin: .4rem 0; }
+.prose-aeris ul { list-style: disc; padding-left: 1.4rem; }
+.prose-aeris ol { list-style: decimal; padding-left: 1.4rem; }
+.prose-aeris code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .85em; background: #131f35; padding: .1rem .3rem; border-radius: 4px; }
+.prose-aeris pre { background: #0f1829; border: 1px solid #1b2a45; padding: .8rem; border-radius: 8px; overflow-x: auto; }
+.prose-aeris pre code { background: transparent; padding: 0; }
+.prose-aeris table { border-collapse: collapse; width: 100%; font-size: .85rem; margin: .6rem 0; display: block; overflow-x: auto; }
+.prose-aeris th, .prose-aeris td { border: 1px solid #1b2a45; padding: .35rem .6rem; text-align: left; }
+.prose-aeris th { background: #131f35; }
+.prose-aeris a { color: #7f9fd6; text-decoration: underline; }

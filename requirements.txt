@@ -1,0 +1,17 @@
+torch
+torchvision
+numpy
+pandas
+scipy
+scikit-learn
+opencv-python-headless
+pillow
+fastapi
+uvicorn[standard]
+pydantic
+mlflow
+matplotlib
+reportlab
+pytest
+httpx
+pytest-playwright
