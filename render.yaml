@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: aeris
+    runtime: docker
+    plan: starter          # 2 GB RAM; the free 512 MB plan cannot import torch
+    healthCheckPath: /api/health
+    disk:
+      name: aeris-data
+      mountPath: /var/data
+      sizeGB: 1

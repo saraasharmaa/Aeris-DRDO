@@ -1,0 +1,15 @@
+# Lean runtime set for the Render demo (API + UI). No pytest/playwright/reportlab.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+numpy
+pandas
+scipy
+scikit-learn
+opencv-python-headless
+pillow
+fastapi
+uvicorn[standard]
+pydantic
+mlflow
+matplotlib

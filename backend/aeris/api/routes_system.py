@@ -3,7 +3,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import torch
 from fastapi import APIRouter
 
 from .. import db
@@ -48,9 +47,14 @@ def _settings_view():
 
 @router.get("/settings")
 def get_settings_ep():
-    dev = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
+    try:  # torch is optional for the API process (demo deployments)
+        import torch
+        dev = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
+        tv = torch.__version__
+    except ImportError:
+        dev, tv = "cpu", "not installed"
     return {"settings": _settings_view(),
-            "system": {"python": sys.version.split()[0], "platform": platform.platform(), "torch": torch.__version__,
+            "system": {"python": sys.version.split()[0], "platform": platform.platform(), "torch": tv,
                        "numpy": np.__version__, "compute_device": dev, "cpu_count": __import__("os").cpu_count()},
             "data_discovery": indexer.discover()}
 

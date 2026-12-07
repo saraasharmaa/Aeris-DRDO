@@ -12,7 +12,6 @@ from fastapi.responses import Response
 from .. import db
 from ..config import SPLITS, get_settings
 from ..dataset import indexer
-from ..experiments.models import degrade
 
 router = APIRouter(tags=["dataset"])
 _job = {"state": "idle", "started": None, "finished": None, "current": None, "error": None, "deep": False}
@@ -168,6 +167,7 @@ def image_file(split: str, image_id: int, width: int = Query(960, ge=64, le=2400
     img = cv2.resize(img, (int(w0 * scale), int(h0 * scale)), interpolation=cv2.INTER_AREA)
     if degrade_kind != "none" and severity > 0:
         import torch
+        from ..experiments.models import degrade
         torch.manual_seed(seed)
         t = torch.from_numpy(img.astype(np.float32) / 255.0)
         img = (degrade(t, degrade_kind, severity).clamp(0, 1).numpy() * 255).astype(np.uint8)
